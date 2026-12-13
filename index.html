@@ -8,9 +8,7 @@
 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -20,22 +18,9 @@ body {
   color: #222;
 }
 
-.container {
-  max-width: 950px;
-  margin: auto;
-}
-
-header {
-  margin-bottom: 25px;
-}
-
-header h1 {
-  margin-bottom: 8px;
-}
-
-header p {
-  color: #666;
-}
+.container { max-width: 950px; margin: auto; }
+header { margin-bottom: 25px; }
+header p { color: #666; }
 
 .card {
   background: white;
@@ -57,17 +42,29 @@ header p {
   gap: 7px;
 }
 
-label {
-  font-size: 14px;
-  font-weight: bold;
-}
+label { font-size: 14px; font-weight: bold; }
 
-input, select {
+input, select, textarea {
   padding: 12px;
   border: 1px solid #ccc;
   border-radius: 7px;
   font-size: 15px;
   width: 100%;
+}
+
+textarea { min-height: 75px; resize: vertical; }
+
+.optional {
+  color: #888;
+  font-weight: normal;
+  font-size: 12px;
+}
+
+.section-title {
+  margin-top: 25px;
+  margin-bottom: 15px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #eee;
 }
 
 button {
@@ -79,19 +76,9 @@ button {
   font-weight: bold;
 }
 
-.primary {
-  background: #1677e8;
-  color: white;
-}
-
-.secondary {
-  background: #e9edf2;
-  color: #333;
-}
-
-button:hover {
-  opacity: .85;
-}
+button:hover { opacity: .85; }
+.primary { background: #1677e8; color: white; }
+.secondary { background: #e9edf2; color: #333; }
 
 .actions {
   display: flex;
@@ -108,26 +95,17 @@ button:hover {
   margin-top: 20px;
 }
 
-.preview h3 {
-  margin-top: 0;
-}
-
-#barcode {
-  max-width: 100%;
-  height: auto;
-}
+#barcode { max-width: 100%; height: auto; }
 
 .sku-code {
   font-size: 21px;
   font-weight: bold;
   letter-spacing: 1px;
   margin: 12px 0;
+  overflow-wrap: anywhere;
 }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
-}
+table { width: 100%; border-collapse: collapse; }
 
 th, td {
   padding: 12px;
@@ -136,39 +114,24 @@ th, td {
   font-size: 14px;
 }
 
-th {
-  background: #f7f8fa;
-}
+th { background: #f7f8fa; }
+.empty { color: #888; text-align: center; padding: 20px; }
 
-.empty {
-  color: #888;
-  text-align: center;
-  padding: 20px;
+.hint {
+  font-size: 13px;
+  color: #777;
+  line-height: 1.5;
 }
 
 @media(max-width: 600px) {
-  body {
-    padding: 12px;
-  }
-
-  .form-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .card {
-    padding: 17px;
-  }
+  body { padding: 12px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .card { padding: 17px; }
 }
 
 @media print {
-  body * {
-    visibility: hidden;
-  }
-
-  #printArea, #printArea * {
-    visibility: visible;
-  }
-
+  body * { visibility: hidden; }
+  #printArea, #printArea * { visibility: visible; }
   #printArea {
     position: absolute;
     left: 0;
@@ -176,10 +139,7 @@ th {
     width: 100%;
     border: none;
   }
-
-  .no-print {
-    display: none !important;
-  }
+  .no-print { display: none !important; }
 }
 </style>
 </head>
@@ -189,51 +149,79 @@ th {
 
 <header>
   <h1>SKU & Barcode Manager</h1>
-  <p>Create product SKUs and Code 128 barcode labels.</p>
+  <p>Create simple product SKUs and Code 128 barcode labels.</p>
 </header>
 
 <div class="card no-print">
   <h2>Product Information</h2>
 
   <div class="form-grid">
+
     <div class="input-group">
-      <label for="productName">Product Name *</label>
-      <input id="productName" placeholder="Wireless Earbuds">
+      <label>Product Name *</label>
+      <input id="productName" placeholder="1 TB Memory Card with Adapter">
     </div>
 
     <div class="input-group">
-      <label for="category">Category *</label>
+      <label>Category *</label>
       <select id="category">
         <option value="ELE">Electronics</option>
         <option value="AUD">Audio</option>
         <option value="CAB">Cables</option>
         <option value="PWR">Power Accessories</option>
         <option value="PHN">Phone Accessories</option>
-        <option value="STO">Storage</option>
+        <option value="STO" selected>Storage</option>
         <option value="OTH">Other</option>
       </select>
     </div>
 
     <div class="input-group">
-      <label for="model">Model</label>
-      <input id="model" placeholder="EB001">
+      <label>SKU Prefix <span class="optional">Optional</span></label>
+      <input id="prefix" placeholder="Leave blank or enter CT">
     </div>
 
     <div class="input-group">
-      <label for="color">Color</label>
-      <input id="color" placeholder="Black">
+      <label>Model / Main Specification <span class="optional">Optional</span></label>
+      <input id="model" placeholder="1TB, EB001, USB-C">
     </div>
 
+  </div>
+
+  <h3 class="section-title">Additional Information <span class="optional">Optional</span></h3>
+
+  <div class="form-grid">
+
     <div class="input-group">
-      <label for="brand">Brand (Optional)</label>
+      <label>Brand</label>
       <input id="brand" placeholder="NEMWAZE">
     </div>
 
     <div class="input-group">
-      <label for="price">Selling Price (Optional)</label>
+      <label>Color</label>
+      <input id="color" placeholder="Black">
+    </div>
+
+    <div class="input-group">
+      <label>Capacity / Size</label>
+      <input id="capacity" placeholder="1TB, 128GB, 10 inch">
+    </div>
+
+    <div class="input-group">
+      <label>Selling Price ($)</label>
       <input id="price" type="number" min="0" step="0.01" placeholder="29.99">
     </div>
+
+    <div class="input-group" style="grid-column: 1 / -1;">
+      <label>Notes</label>
+      <textarea id="notes" placeholder="Additional product information..."></textarea>
+    </div>
+
   </div>
+
+  <p class="hint">
+    Only Product Name and Category are required.
+    Other information is optional and will not affect the SKU unless used as the main specification.
+  </p>
 
   <div class="actions">
     <button class="primary" id="generateButton">Generate SKU & Barcode</button>
@@ -245,11 +233,8 @@ th {
   <div class="preview">
     <h3 id="labelProduct">Your Product Name</h3>
     <p id="labelBrand"></p>
-
     <div class="sku-code" id="skuText">SKU will appear here</div>
-
     <svg id="barcode"></svg>
-
     <p id="labelPrice"></p>
   </div>
 
@@ -295,24 +280,56 @@ function getProducts() {
 }
 
 function makeCode(value) {
-  return value
+  return String(value || "")
     .toUpperCase()
     .replace(/[^A-Z0-9]/g, "")
     .slice(0, 10);
 }
 
-function generateUniqueSKU(category, model, color) {
+// Extract a short specification from a product name.
+function extractSpecification(name) {
+  const match = name.match(
+    /\b\d+(?:\.\d+)?\s*(?:TB|GB|MB|KB|W|MAH|INCH)\b/i
+  );
+
+  if (match) {
+    return makeCode(match[0]);
+  }
+
+  const words = name
+    .toUpperCase()
+    .replace(/[^A-Z0-9 ]/g, " ")
+    .split(/\s+/)
+    .filter(word =>
+      word &&
+      !["WITH", "AND", "THE", "FOR", "NEW"].includes(word)
+    );
+
+  return makeCode(words[0] || "ITEM");
+}
+
+// Generate a short, unique SKU.
+function generateUniqueSKU(category, specification, prefix) {
   const products = getProducts();
 
-  const modelCode = makeCode(model) || "ITEM";
-  const colorCode = makeCode(color).slice(0, 4) || "NA";
+  const specCode = makeCode(specification) || "ITEM";
+  const prefixCode = makeCode(prefix);
 
   let number = 1;
   let sku = "";
 
   do {
-    sku = `CT-${category}-${modelCode}-${colorCode}-${String(number).padStart(3, "0")}`;
+    const parts = [];
+
+    if (prefixCode) parts.push(prefixCode);
+
+    parts.push(category);
+    parts.push(specCode);
+    parts.push(String(number).padStart(3, "0"));
+
+    sku = parts.join("-");
     number++;
+
   } while (products.some(product => product.sku === sku));
 
   return sku;
@@ -327,25 +344,35 @@ function generateProduct() {
   }
 
   const category = document.getElementById("category").value;
+  const prefix = document.getElementById("prefix").value.trim();
   const model = document.getElementById("model").value.trim();
-  const color = document.getElementById("color").value.trim();
   const brand = document.getElementById("brand").value.trim();
+  const color = document.getElementById("color").value.trim();
+  const capacity = document.getElementById("capacity").value.trim();
   const priceInput = document.getElementById("price").value;
+  const notes = document.getElementById("notes").value.trim();
 
-  if (priceInput !== "" && (!Number.isFinite(Number(priceInput)) || Number(priceInput) < 0)) {
+  if (priceInput !== "" &&
+      (!Number.isFinite(Number(priceInput)) || Number(priceInput) < 0)) {
     alert("Please enter a valid price.");
     return;
   }
 
-  const sku = generateUniqueSKU(category, model || name, color);
+  // Priority: Model > Capacity > Product Name.
+  const specification = model || capacity || extractSpecification(name);
+
+  const sku = generateUniqueSKU(category, specification, prefix);
 
   currentProduct = {
     name,
     category,
+    prefix,
     model,
-    color,
     brand,
+    color,
+    capacity,
     price: priceInput === "" ? "" : Number(priceInput).toFixed(2),
+    notes,
     sku
   };
 
@@ -398,10 +425,12 @@ function renderProducts() {
   const list = document.getElementById("productList");
 
   document.getElementById("productCount").textContent =
-    products.length + (products.length === 1 ? " product saved" : " products saved");
+    products.length +
+    (products.length === 1 ? " product saved" : " products saved");
 
   if (products.length === 0) {
-    list.innerHTML = '<tr><td colspan="3" class="empty">No products saved yet.</td></tr>';
+    list.innerHTML =
+      '<tr><td colspan="3" class="empty">No products saved yet.</td></tr>';
     return;
   }
 
@@ -410,23 +439,35 @@ function renderProducts() {
   products.forEach(product => {
     const row = document.createElement("tr");
 
-    [product.name, product.sku, product.price ? "$" + product.price : "-"]
-      .forEach(value => {
-        const cell = document.createElement("td");
-        cell.textContent = value;
-        row.appendChild(cell);
-      });
+    [
+      product.name,
+      product.sku,
+      product.price ? "$" + product.price : "-"
+    ].forEach(value => {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      row.appendChild(cell);
+    });
 
     list.appendChild(row);
   });
 }
 
 function clearForm() {
-  ["productName", "model", "color", "brand", "price"].forEach(id => {
+  [
+    "productName",
+    "prefix",
+    "model",
+    "brand",
+    "color",
+    "capacity",
+    "price",
+    "notes"
+  ].forEach(id => {
     document.getElementById(id).value = "";
   });
 
-  document.getElementById("category").value = "ELE";
+  document.getElementById("category").value = "STO";
 
   currentProduct = null;
 
@@ -440,12 +481,20 @@ function clearForm() {
   document.getElementById("printButton").disabled = true;
 }
 
-document.getElementById("generateButton").addEventListener("click", generateProduct);
-document.getElementById("saveButton").addEventListener("click", saveProduct);
-document.getElementById("clearButton").addEventListener("click", clearForm);
-document.getElementById("printButton").addEventListener("click", () => window.print());
+document.getElementById("generateButton")
+  .addEventListener("click", generateProduct);
+
+document.getElementById("saveButton")
+  .addEventListener("click", saveProduct);
+
+document.getElementById("clearButton")
+  .addEventListener("click", clearForm);
+
+document.getElementById("printButton")
+  .addEventListener("click", () => window.print());
 
 renderProducts();
 </script>
+
 </body>
 </html>
